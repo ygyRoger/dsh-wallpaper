@@ -7,10 +7,11 @@ A wallpaper plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 ## Features
 
 - One continuous picture behind the sidebar, chat area and footer. The plugin repaints the app's large opaque surfaces with the same fixed artwork plus a translucent scrim tinted with the current theme colour, so text keeps its contrast in both light and dark appearance.
-- **壁纸** entry in the sidebar menu (under 插件 / 自动化任务 / 更多). Opens a small panel with:
-  - 选择图片 — pick any image; it is downscaled to at most 2048 px and kept in the browser's IndexedDB.
-  - 薄纱浓度 — scrim strength from 0 (picture at full strength) to 100 (almost plain theme colour).
-  - 恢复默认 — back to the bundled artwork.
+- **壁纸 / Wallpaper** entry in the sidebar menu (under 插件 / 自动化任务 / 更多, or under More in English). Opens a small panel with:
+  - 选择图片 / Choose — pick any image; it is downscaled to at most 2048 px and kept in the browser's IndexedDB.
+  - 薄纱浓度 / Scrim — scrim strength from 0 (picture at full strength) to 100 (almost plain theme colour).
+  - 恢复默认 / Reset — back to the bundled artwork.
+- The menu entry follows the interface language (壁纸 for Chinese, Wallpaper otherwise). If a future layout cannot be located, a small fallback button appears above the account row.
 - Settings apply immediately and are remembered on this device.
 - No network access, no uploads: pictures never leave the machine.
 

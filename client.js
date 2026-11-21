@@ -89,10 +89,10 @@ window.__ModuleLoader__.load({
     function normalizeUpload(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onerror = () => reject(new Error('读取失败'));
+        reader.onerror = () => reject(new Error('读取失败 / Read failed'));
         reader.onload = () => {
           const image = new Image();
-          image.onerror = () => reject(new Error('图片无法解码'));
+          image.onerror = () => reject(new Error('图片无法解码 / Cannot decode this image'));
           image.onload = () => {
             const limit = 2048;
             const scale = Math.min(1, limit / Math.max(image.naturalWidth, image.naturalHeight));
@@ -119,6 +119,7 @@ window.__ModuleLoader__.load({
         let style = null;
         let panel = null;
         let entry = null;
+        let fallback = null;
         let onPointerDown = null;
         let onKey = null;
         let imageValue = resolveAsset(defaults.image);
@@ -178,14 +179,36 @@ body {
           paintSurfaces();
         };
 
-        const placePanel = () => {
-          if (!panel || !entry) return;
-          const rect = entry.getBoundingClientRect();
+        const placePanel = (anchor = entry) => {
+          if (!panel || !anchor) return;
+          const rect = anchor.getBoundingClientRect();
           const width = 304;
           const left = Math.min(rect.left + 8, innerWidth - width - 16);
           const top = Math.min(Math.max(12, rect.top - 6), innerHeight - 420);
           panel.style.left = `${Math.max(12, left)}px`;
           panel.style.top = `${Math.max(12, top)}px`;
+        };
+
+        /* Fallback control for layouts where the sidebar row cannot be located. */
+        const buildFallback = () => {
+          if (entry || fallback) return;
+          const chinese = /^zh/i.test(document.documentElement.lang || navigator.language || '');
+          fallback = document.createElement('button');
+          fallback.type = 'button';
+          fallback.textContent = chinese ? '壁纸' : 'Wallpaper';
+          fallback.style.cssText = [
+            'position:fixed', 'left:16px', 'bottom:64px', 'z-index:2147483000',
+            'padding:8px 14px', 'border-radius:999px', 'cursor:pointer',
+            'border:1px solid var(--dsw-alias-border-l2, rgba(255,255,255,.16))',
+            'background:var(--dsw-alias-bg-layer-1, rgba(28,28,30,.94))',
+            'color:var(--dsw-alias-label-primary, #eee)', 'font:12px/1.4 inherit',
+            'box-shadow:0 8px 22px rgba(0,0,0,.22)',
+          ].join(';');
+          fallback.addEventListener('click', () => {
+            panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+            placePanel(fallback);
+          });
+          document.body.append(fallback);
         };
 
         const buildPanel = () => {
@@ -202,22 +225,22 @@ body {
           ].join(';');
           panel.innerHTML = `
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-  <strong style="font-size:14px">壁纸</strong>
+  <strong style="font-size:14px">壁纸 · Wallpaper</strong>
   <button type="button" data-close style="border:0;background:transparent;color:inherit;opacity:.6;cursor:pointer;font-size:16px;line-height:1">×</button>
 </div>
 <div data-preview style="height:88px;border-radius:10px;background-color:rgba(0,0,0,.15);background-position:center;background-size:cover;margin-bottom:12px;border:1px solid var(--dsw-alias-border-l2, rgba(255,255,255,.12))"></div>
 <div style="display:flex;gap:8px;margin-bottom:8px">
   <label style="flex:1;text-align:center;padding:7px 10px;border-radius:9px;cursor:pointer;background:var(--dsw-alias-button-primary-fill, #2f6fed);color:var(--dsw-alias-label-primary-foreground, #fff);font-size:12px">
-    选择图片<input type="file" accept="image/*" data-file style="display:none">
+    选择图片 / Choose<input type="file" accept="image/*" data-file style="display:none">
   </label>
-  <button type="button" data-reset style="flex:0 0 auto;padding:7px 10px;border-radius:9px;cursor:pointer;border:1px solid var(--dsw-alias-border-l2, rgba(255,255,255,.16));background:transparent;color:inherit;font-size:12px">恢复默认</button>
+  <button type="button" data-reset style="flex:0 0 auto;padding:7px 10px;border-radius:9px;cursor:pointer;border:1px solid var(--dsw-alias-border-l2, rgba(255,255,255,.16));background:transparent;color:inherit;font-size:12px">恢复默认 / Reset</button>
 </div>
 <p data-status style="margin:0 0 10px;min-height:16px;font-size:11px;line-height:1.4;color:var(--dsw-alias-label-secondary, #999)"></p>
 <label for="dsh-wallpaper-scrim" style="display:block;font-size:12px;opacity:.75;margin-bottom:6px">
-  薄纱浓度 <span data-value style="float:right;opacity:.9"></span>
+  薄纱浓度 / Scrim <span data-value style="float:right;opacity:.9"></span>
 </label>
 <input id="dsh-wallpaper-scrim" type="range" min="0" max="100" step="1" data-scrim style="width:100%;accent-color:var(--dsw-alias-brand-primary, #6ea8ff)">
-<p style="margin:8px 0 0;font-size:11px;line-height:1.5;opacity:.55">数值越大，壁纸越淡、文字越清楚。设置保存在本机。</p>
+<p style="margin:8px 0 0;font-size:11px;line-height:1.5;opacity:.55">数值越大，壁纸越淡、文字越清楚；设置保存在本机。Higher means a fainter picture and clearer text; saved on this device.</p>
 `;
           document.body.append(panel);
 
@@ -250,13 +273,13 @@ body {
           panel.querySelector('[data-file]').addEventListener('change', async (event) => {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
-            setStatus('正在处理图片…');
+            setStatus('处理中… / Processing…');
             try {
               const dataUrl = await normalizeUpload(file);
-              if (!await storePut('image', dataUrl)) throw new Error('浏览器存储不可用，无法保存这张图');
+              if (!await storePut('image', dataUrl)) throw new Error('存储不可用，无法保存 / Storage unavailable');
               imageValue = dataUrl;
               writePrefs({ kind: 'stored', scrim: scrimValue });
-              setStatus('已换上新图片');
+              setStatus('已应用 / Picture applied');
               sync();
               render();
             } catch (error) {
@@ -286,26 +309,44 @@ body {
           document.addEventListener('pointerdown', onPointerDown, true);
         };
 
-        /* Clone the "更多" row so the new entry uses the app's own menu styling. */
+        /* Find the sidebar's "更多 / More" row: label first, then its menu attributes. */
+        const menuRows = () => [...document.querySelectorAll('button, [role="button"], a')]
+          .filter((element) => {
+            const rect = element.getBoundingClientRect();
+            return rect.width > 40 && rect.height > 20 && rect.top < innerHeight * 0.6 && rect.left < Math.min(340, innerWidth * 0.4);
+          });
+        const findMoreRow = () => {
+          const rows = menuRows();
+          const labels = ['更多', 'More', 'Weitere', 'その他'];
+          return rows.find((element) => labels.includes(element.textContent.trim()))
+            || rows.find((element) => element.hasAttribute('aria-haspopup') && element.hasAttribute('aria-expanded'));
+        };
+
+        /* Clone the menu row so the new entry uses the app's own styling. */
         const buildEntry = () => {
           if (entry && document.contains(entry)) return true;
-          const more = [...document.querySelectorAll('button, [role="button"], a')]
-            .find((element) => element.textContent.trim() === '更多' && element.getBoundingClientRect().width > 40);
+          const more = findMoreRow();
           if (!more) return false;
+          const chinese = /^zh/i.test(document.documentElement.lang || navigator.language || '');
+          const label = chinese ? '壁纸' : 'Wallpaper';
 
           const row = more.cloneNode(true);
           row.id = entryId;
           row.removeAttribute('aria-controls');
           row.removeAttribute('aria-expanded');
-          row.setAttribute('title', '壁纸设置');
+          row.removeAttribute('aria-haspopup');
+          row.setAttribute('title', chinese ? '壁纸设置' : 'Wallpaper settings');
 
           const walker = document.createTreeWalker(row, NodeFilter.SHOW_TEXT);
           let renamed = false;
           while (walker.nextNode()) {
             const node = walker.currentNode;
-            if (node.nodeValue.trim() === '更多') { node.nodeValue = node.nodeValue.replace('更多', '壁纸'); renamed = true; }
+            if (/^(更多|More|Weitere|その他)$/.test(node.nodeValue.trim())) {
+              node.nodeValue = node.nodeValue.replace(/(更多|More|Weitere|その他)/, label);
+              renamed = true;
+            }
           }
-          if (!renamed) row.textContent = '壁纸';
+          if (!renamed) { row.textContent = label; row.insertAdjacentHTML('afterbegin', icon); }
 
           const svg = row.querySelector('svg');
           if (svg) svg.outerHTML = icon;
@@ -321,6 +362,7 @@ body {
           });
           more.insertAdjacentElement('afterend', row);
           entry = row;
+          if (fallback) { fallback.remove(); fallback = null; }
           return true;
         };
 
@@ -333,6 +375,7 @@ body {
           const waitForMenu = setInterval(() => {
             waited += 250;
             if (buildEntry() || waited > 20000) clearInterval(waitForMenu);
+            if (!entry && waited > 8000) buildFallback();
           }, 250);
 
           observer = new MutationObserver(() => {
@@ -361,6 +404,7 @@ body {
             if (onKey) document.removeEventListener('keydown', onKey);
             if (panel) panel.remove();
             if (entry) entry.remove();
+            if (fallback) fallback.remove();
             for (const element of painted) {
               delete element.dataset[paintKey];
               for (const property of paintedProps) element.style.removeProperty(property);
