@@ -1,0 +1,31 @@
+{
+  "name": "dsh-wallpaper",
+  "version": "1.0.0",
+  "description": "Wallpaper for DeepSeek Harness: paints a picture behind the chat UI and adds a 壁纸 entry with upload and scrim controls.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": ["dsh-plugin", "dsh", "deepseek-harness", "wallpaper", "decoration"],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./assets/*": "./assets/*",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "assets",
+    "docs",
+    "icon.svg",
+    "locale/*.json"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}

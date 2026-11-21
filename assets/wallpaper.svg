@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1200" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="display:block">
+  <defs>
+    <linearGradient id="air" x1="0" y1="0" x2="0.18" y2="1">
+      <stop offset="0" stop-color="#0b1922"/>
+      <stop offset="0.3" stop-color="#1b3543"/>
+      <stop offset="0.52" stop-color="#3f6069"/>
+      <stop offset="0.66" stop-color="#7d8f85"/>
+      <stop offset="0.76" stop-color="#c2ab84"/>
+      <stop offset="0.84" stop-color="#b89b74"/>
+      <stop offset="1" stop-color="#5c6b63"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f7efd8" stop-opacity="0.55"/>
+      <stop offset="0.4" stop-color="#e8dcc0" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#e8dcc0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffdfa4" stop-opacity="0.75"/>
+      <stop offset="0.35" stop-color="#f2c186" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#f2c186" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9cf9f" stop-opacity="0.5"/>
+      <stop offset="0.45" stop-color="#9aa189" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#22333c" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="vignette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#04121a" stop-opacity="0.55"/>
+      <stop offset="0.32" stop-color="#04121a" stop-opacity="0"/>
+      <stop offset="0.78" stop-color="#04121a" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#04121a" stop-opacity="0.5"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+    <filter id="haze" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 0.05"/></feComponentTransfer>
+    </filter>
+    <g id="pine">
+      <path d="M0 0 -12 34 -6 31 -17 52 -9 49 -24 74 -4 69 -3 92 3 92 4 69 26 75 13 50 20 53 8 31 14 34Z"/>
+    </g>
+  </defs>
+
+  <rect width="1920" height="1200" fill="url(#air)"/>
+
+  <!-- Stars -->
+  <g fill="#f6ecd2">
+    <circle cx="180" cy="150" r="2" opacity="0.6"/><circle cx="264" cy="252" r="1.5" opacity="0.4"/>
+    <circle cx="352" cy="120" r="1.8" opacity="0.5"/><circle cx="470" cy="214" r="1.4" opacity="0.35"/>
+    <circle cx="596" cy="146" r="2.1" opacity="0.55"/><circle cx="702" cy="252" r="1.6" opacity="0.4"/>
+    <circle cx="818" cy="132" r="1.5" opacity="0.45"/><circle cx="930" cy="226" r="1.9" opacity="0.5"/>
+    <circle cx="1042" cy="112" r="1.4" opacity="0.38"/><circle cx="1156" cy="200" r="1.7" opacity="0.45"/>
+    <circle cx="1268" cy="126" r="1.3" opacity="0.35"/><circle cx="1408" cy="196" r="1.6" opacity="0.4"/>
+    <circle cx="1560" cy="150" r="1.8" opacity="0.45"/><circle cx="1688" cy="252" r="1.4" opacity="0.35"/>
+    <circle cx="1772" cy="118" r="2" opacity="0.5"/><circle cx="1846" cy="228" r="1.5" opacity="0.4"/>
+    <circle cx="86" cy="316" r="1.6" opacity="0.4"/><circle cx="418" cy="330" r="1.4" opacity="0.3"/>
+    <circle cx="1002" cy="322" r="1.7" opacity="0.38"/><circle cx="1330" cy="336" r="1.5" opacity="0.32"/>
+  </g>
+
+  <!-- Moon and its halo -->
+  <circle cx="1462" cy="286" r="340" fill="url(#moonGlow)"/>
+  <circle cx="1462" cy="286" r="56" fill="#f7efd6" opacity="0.92"/>
+  <circle cx="1444" cy="272" r="9" fill="#e6dac0" opacity="0.5"/>
+  <circle cx="1478" cy="306" r="12" fill="#e6dac0" opacity="0.32"/>
+  <circle cx="1470" cy="268" r="5" fill="#e9dcc0" opacity="0.4"/>
+
+  <!-- Low warm light on the horizon -->
+  <ellipse cx="660" cy="716" rx="560" ry="250" fill="url(#sunGlow)"/>
+
+  <!-- Faint cloud bands -->
+  <g filter="url(#soft)" opacity="0.55">
+    <ellipse cx="520" cy="410" rx="430" ry="30" fill="#a9b0a6" opacity="0.3"/>
+    <ellipse cx="1180" cy="512" rx="560" ry="24" fill="#c9bda3" opacity="0.24"/>
+    <ellipse cx="820" cy="600" rx="640" ry="28" fill="#e0cba8" opacity="0.24"/>
+    <ellipse cx="1620" cy="642" rx="360" ry="20" fill="#e0cba8" opacity="0.2"/>
+  </g>
+
+  <!-- Far ridges -->
+  <path d="M0 664C188 614 330 642 486 618 664 590 792 630 960 608 1160 582 1272 620 1450 594 1640 566 1780 598 1920 574V1200H0Z" fill="#6b8184" opacity="0.4"/>
+  <path d="M0 718C170 678 318 708 470 692 646 672 806 714 992 692 1178 670 1310 708 1494 686 1676 664 1810 702 1920 684V1200H0Z" fill="#4d6669" opacity="0.52"/>
+
+  <!-- Water band with mirrored light -->
+  <path d="M0 762C320 744 560 774 820 760 1080 746 1350 778 1600 760 1740 750 1840 762 1920 754V878H0Z" fill="url(#water)"/>
+  <g fill="#f7ddaa" opacity="0.3" filter="url(#haze)">
+    <ellipse cx="650" cy="788" rx="240" ry="5"/>
+    <ellipse cx="712" cy="814" rx="170" ry="4"/>
+    <ellipse cx="612" cy="842" rx="120" ry="3"/>
+    <ellipse cx="680" cy="866" rx="90" ry="2.5"/>
+  </g>
+
+  <!-- Mid ridges -->
+  <path d="M0 840C214 798 386 832 566 812 758 790 920 832 1116 810 1300 790 1488 824 1660 806 1752 796 1850 804 1920 798V1200H0Z" fill="#37555a" opacity="0.9"/>
+  <path d="M0 918C244 862 428 902 620 886 812 870 990 918 1188 898 1366 880 1560 920 1746 904 1812 898 1884 904 1920 900V1200H0Z" fill="#284349" opacity="0.95"/>
+
+  <!-- Mist drifting between the ridges -->
+  <g filter="url(#haze)" fill="#cfd8c9">
+    <ellipse cx="420" cy="900" rx="400" ry="26" opacity="0.14"/>
+    <ellipse cx="1180" cy="918" rx="470" ry="24" opacity="0.12"/>
+    <ellipse cx="1660" cy="884" rx="310" ry="20" opacity="0.12"/>
+    <ellipse cx="760" cy="984" rx="540" ry="28" opacity="0.1"/>
+  </g>
+
+  <!-- Foreground bank and pines -->
+  <path d="M0 1046C286 1000 550 1054 820 1036 1096 1018 1340 1066 1600 1048 1720 1040 1850 1050 1920 1044V1200H0Z" fill="#16292f"/>
+  <g fill="#0d1d24">
+    <g transform="translate(60 1020) scale(0.62)"><use href="#pine"/></g>
+    <g transform="translate(126 1036) scale(0.82)"><use href="#pine"/></g>
+    <g transform="translate(196 1012) scale(0.95)"><use href="#pine"/></g>
+    <g transform="translate(268 1044) scale(0.72)"><use href="#pine"/></g>
+    <g transform="translate(338 1022) scale(1.08)"><use href="#pine"/></g>
+    <g transform="translate(416 1050) scale(0.66)"><use href="#pine"/></g>
+    <g transform="translate(1462 1030) scale(0.7)"><use href="#pine"/></g>
+    <g transform="translate(1532 1048) scale(0.92)"><use href="#pine"/></g>
+    <g transform="translate(1606 1020) scale(1.06)"><use href="#pine"/></g>
+    <g transform="translate(1682 1052) scale(0.74)"><use href="#pine"/></g>
+    <g transform="translate(1756 1028) scale(0.98)"><use href="#pine"/></g>
+    <g transform="translate(1838 1056) scale(0.68)"><use href="#pine"/></g>
+  </g>
+  <g fill="#1b323a" opacity="0.9">
+    <g transform="translate(148 1088) scale(0.5)"><use href="#pine"/></g>
+    <g transform="translate(232 1096) scale(0.44)"><use href="#pine"/></g>
+    <g transform="translate(318 1090) scale(0.56)"><use href="#pine"/></g>
+    <g transform="translate(390 1098) scale(0.42)"><use href="#pine"/></g>
+    <g transform="translate(1584 1094) scale(0.48)"><use href="#pine"/></g>
+    <g transform="translate(1666 1090) scale(0.6)"><use href="#pine"/></g>
+    <g transform="translate(1748 1098) scale(0.44)"><use href="#pine"/></g>
+    <g transform="translate(1826 1092) scale(0.52)"><use href="#pine"/></g>
+  </g>
+
+  <!-- Fireflies and high birds -->
+  <g fill="#ffe2a8">
+    <circle cx="336" cy="978" r="2.6" opacity="0.7"/><circle cx="382" cy="944" r="2" opacity="0.5"/>
+    <circle cx="440" cy="996" r="2.2" opacity="0.55"/><circle cx="1428" cy="966" r="2.4" opacity="0.65"/>
+    <circle cx="1496" cy="930" r="1.8" opacity="0.45"/><circle cx="1552" cy="982" r="2.2" opacity="0.55"/>
+    <circle cx="884" cy="928" r="1.8" opacity="0.45"/>
+  </g>
+  <g fill="none" stroke="#16293023" stroke-width="3" stroke-linecap="round">
+    <path d="M512 352c14-9 27-12 40-10"/>
+    <path d="M552 334c10-6 19-9 28-7"/>
+  </g>
+
+  <rect width="1920" height="1200" fill="url(#vignette)"/>
+  <rect width="1920" height="1200" filter="url(#grain)" opacity="0.9"/>
+</svg>
