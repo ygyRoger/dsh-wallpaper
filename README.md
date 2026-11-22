@@ -10,6 +10,7 @@ A wallpaper plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 - **壁纸 / Wallpaper** entry in the sidebar menu (under 插件 / 自动化任务 / 更多, or under More in English). Opens a small panel with:
   - 选择图片 / Choose — pick any image; it is downscaled to at most 2048 px and kept in the browser's IndexedDB.
   - 薄纱浓度 / Scrim — scrim strength from 0 (picture at full strength) to 100 (almost plain theme colour).
+  - 水平 / 垂直位置 — two sliders that move the picture: 0% pins it to the left/top edge, 100% to the right/bottom edge.
   - 恢复默认 / Reset — back to the bundled artwork.
 - The menu entry follows the interface language (壁纸 for Chinese, Wallpaper otherwise). If a future layout cannot be located, a small fallback button appears above the account row.
 - Settings apply immediately and are remembered on this device.
@@ -43,11 +44,12 @@ github:<your-name>/dsh-wallpaper
 The bundled default is `assets/wallpaper.svg`, described in `assets/wallpaper-config.svg`. Despite the `.svg` extension that file contains plain JSON, because the plugin asset route only serves image files:
 
 ```json
-{ "image": "assets/wallpaper.svg", "scrim": 0.58 }
+{ "image": "assets/wallpaper.svg", "scrim": 0.58, "x": 50, "y": 50 }
 ```
 
 - `image` — a file inside `assets/` (`svg`, `png`, `jpg`, `webp`) or a full `http(s)` URL.
 - `scrim` — `0` shows the picture at full strength, `1` is almost the plain theme colour.
+- `x` / `y` — picture position in percent, `0` left/top, `100` right/bottom.
 
 Per-device choices made in the 壁纸 panel take priority over this file.
 

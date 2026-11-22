@@ -1,4 +1,6 @@
 {
   "image": "assets/wallpaper.svg",
-  "scrim": 0.58
+  "scrim": 0.58,
+  "x": 50,
+  "y": 50
 }

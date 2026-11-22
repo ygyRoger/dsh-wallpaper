@@ -8,7 +8,7 @@ window.__ModuleLoader__.load({
     const paintKey = 'dshWallpaperPainted';
     const entryId = 'dsh-wallpaper-entry';
     const paintedProps = ['background-color', 'background-image', 'background-size', 'background-position', 'background-repeat', 'background-attachment'];
-    const defaults = { image: 'assets/wallpaper.svg', scrim: 0.58 };
+    const defaults = { image: 'assets/wallpaper.svg', scrim: 0.58, posX: 50, posY: 50 };
     const icon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg>';
 
     const database = new Promise((resolve) => {
@@ -68,9 +68,13 @@ window.__ModuleLoader__.load({
         if (!response.ok) return defaults;
         const saved = await response.json();
         const scrim = Number(saved.scrim);
+        const posX = Number(saved.x);
+        const posY = Number(saved.y);
         return {
           image: typeof saved.image === 'string' && saved.image.trim() ? saved.image.trim() : defaults.image,
           scrim: Number.isFinite(scrim) ? Math.min(1, Math.max(0, scrim)) : defaults.scrim,
+          posX: Number.isFinite(posX) ? Math.min(100, Math.max(0, posX)) : defaults.posX,
+          posY: Number.isFinite(posY) ? Math.min(100, Math.max(0, posY)) : defaults.posY,
         };
       } catch (error) { return defaults; }
     }
@@ -124,6 +128,8 @@ window.__ModuleLoader__.load({
         let onKey = null;
         let imageValue = resolveAsset(defaults.image);
         let scrimValue = defaults.scrim;
+        let posXValue = defaults.posX;
+        let posYValue = defaults.posY;
         let assetImage = defaults.image;
         let observer = null;
 
@@ -134,7 +140,7 @@ window.__ModuleLoader__.load({
             `linear-gradient(180deg, ${tint(scrim * 0.72)} 0%, ${tint(scrim)} 50%, ${tint(Math.min(1, scrim + 0.14))} 100%), url("${imageValue}")`,
             'important');
           element.style.setProperty('background-size', 'cover', 'important');
-          element.style.setProperty('background-position', 'center center', 'important');
+          element.style.setProperty('background-position', `${posXValue}% ${posYValue}%`, 'important');
           element.style.setProperty('background-repeat', 'no-repeat', 'important');
           element.style.setProperty('background-attachment', 'fixed', 'important');
         };
@@ -170,7 +176,7 @@ body {
       color-mix(in srgb, var(--dsw-alias-bg-base, #0f1115) ${Math.round(Math.min(1, scrimValue + 0.14) * 100)}%, transparent) 100%),
     url("${imageValue}") !important;
   background-repeat: no-repeat !important;
-  background-position: center center !important;
+  background-position: ${posXValue}% ${posYValue}% !important;
   background-size: cover !important;
   background-attachment: fixed !important;
 }
@@ -241,19 +247,40 @@ body {
 </label>
 <input id="dsh-wallpaper-scrim" type="range" min="0" max="100" step="1" data-scrim style="width:100%;accent-color:var(--dsw-alias-brand-primary, #6ea8ff)">
 <p style="margin:8px 0 0;font-size:11px;line-height:1.5;opacity:.55">数值越大，壁纸越淡、文字越清楚；设置保存在本机。Higher means a fainter picture and clearer text; saved on this device.</p>
+<div style="display:flex;gap:10px;margin-top:12px">
+  <label for="dsh-wallpaper-x" style="flex:1;font-size:12px;opacity:.75">
+    水平 / Horizontal <span data-x-value style="float:right;opacity:.9"></span>
+    <input id="dsh-wallpaper-x" type="range" min="0" max="100" step="1" data-x style="width:100%;accent-color:var(--dsw-alias-brand-primary, #6ea8ff)">
+  </label>
+  <label for="dsh-wallpaper-y" style="flex:1;font-size:12px;opacity:.75">
+    垂直 / Vertical <span data-y-value style="float:right;opacity:.9"></span>
+    <input id="dsh-wallpaper-y" type="range" min="0" max="100" step="1" data-y style="width:100%;accent-color:var(--dsw-alias-brand-primary, #6ea8ff)">
+  </label>
+</div>
+<p style="margin:6px 0 0;font-size:11px;line-height:1.5;opacity:.55">拖动两个滑块移动图片：0% 靠左/上，100% 靠右/下。Drag to move the picture.</p>
 `;
           document.body.append(panel);
 
           const preview = panel.querySelector('[data-preview]');
           const range = panel.querySelector('[data-scrim]');
           const value = panel.querySelector('[data-value]');
+          const xRange = panel.querySelector('[data-x]');
+          const yRange = panel.querySelector('[data-y]');
+          const xValue = panel.querySelector('[data-x-value]');
+          const yValue = panel.querySelector('[data-y-value]');
           const status = panel.querySelector('[data-status]');
 
           const sync = () => {
             preview.style.backgroundImage = `url("${imageValue}")`;
+            preview.style.backgroundPosition = `${posXValue}% ${posYValue}%`;
             range.value = String(Math.round(scrimValue * 100));
             value.textContent = `${Math.round(scrimValue * 100)}%`;
+            xRange.value = String(Math.round(posXValue));
+            yRange.value = String(Math.round(posYValue));
+            xValue.textContent = `${Math.round(posXValue)}%`;
+            yValue.textContent = `${Math.round(posYValue)}%`;
           };
+          panel.__sync = sync;
           const setStatus = (message, isError = false) => {
             status.textContent = message;
             status.style.color = isError ? 'var(--dsw-alias-state-error-primary, #f07178)' : 'var(--dsw-alias-label-secondary, #999)';
@@ -264,7 +291,9 @@ body {
             storeDelete('image');
             imageValue = resolveAsset(assetImage);
             scrimValue = defaults.scrim;
-            writePrefs({ kind: 'asset', asset: assetImage, scrim: scrimValue });
+            posXValue = defaults.posX;
+            posYValue = defaults.posY;
+            writePrefs({ kind: 'asset', asset: assetImage, scrim: scrimValue, posX: posXValue, posY: posYValue });
             setStatus('');
             sync();
             render();
@@ -278,7 +307,7 @@ body {
               const dataUrl = await normalizeUpload(file);
               if (!await storePut('image', dataUrl)) throw new Error('存储不可用，无法保存 / Storage unavailable');
               imageValue = dataUrl;
-              writePrefs({ kind: 'stored', scrim: scrimValue });
+              writePrefs({ kind: 'stored', scrim: scrimValue, posX: posXValue, posY: posYValue });
               setStatus('已应用 / Picture applied');
               sync();
               render();
@@ -298,6 +327,19 @@ body {
           range.addEventListener('change', () => {
             writePrefs({ ...readPrefs(), scrim: scrimValue });
           });
+
+          let posFrame = 0;
+          const refreshPosition = () => {
+            xValue.textContent = `${xRange.value}%`;
+            yValue.textContent = `${yRange.value}%`;
+            preview.style.backgroundPosition = `${xRange.value}% ${yRange.value}%`;
+            if (!posFrame) posFrame = requestAnimationFrame(() => { posFrame = 0; render(); });
+          };
+          xRange.addEventListener('input', () => { posXValue = Number(xRange.value); refreshPosition(); });
+          yRange.addEventListener('input', () => { posYValue = Number(yRange.value); refreshPosition(); });
+          const savePosition = () => writePrefs({ ...readPrefs(), posX: posXValue, posY: posYValue });
+          xRange.addEventListener('change', savePosition);
+          yRange.addEventListener('change', savePosition);
 
           onKey = (event) => { if (event.key === 'Escape' && panel.style.display === 'block') panel.style.display = 'none'; };
           document.addEventListener('keydown', onKey);
@@ -356,9 +398,7 @@ body {
             event.stopPropagation();
             panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
             placePanel();
-            panel.querySelector('[data-preview]').style.backgroundImage = `url("${imageValue}")`;
-            panel.querySelector('[data-value]').textContent = `${Math.round(scrimValue * 100)}%`;
-            panel.querySelector('[data-scrim]').value = String(Math.round(scrimValue * 100));
+            if (panel.__sync) panel.__sync();
           });
           more.insertAdjacentElement('afterend', row);
           entry = row;
@@ -387,6 +427,8 @@ body {
             if (disposed) return;
             assetImage = fileSettings.image;
             scrimValue = Number.isFinite(Number(prefs.scrim)) ? Math.min(1, Math.max(0, Number(prefs.scrim))) : fileSettings.scrim;
+            posXValue = Number.isFinite(Number(prefs.posX)) ? Math.min(100, Math.max(0, Number(prefs.posX))) : fileSettings.posX;
+            posYValue = Number.isFinite(Number(prefs.posY)) ? Math.min(100, Math.max(0, Number(prefs.posY))) : fileSettings.posY;
             let stored = null;
             if (prefs.kind === 'stored') stored = await storeGet('image');
             if (disposed) return;
