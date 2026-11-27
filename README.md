@@ -4,6 +4,8 @@
 
 ![DeepSeek Harness 聊天界面后的壁纸](docs/preview.jpg)
 
+![视频壁纸效果](docs/preview-video.jpg)
+
 🎬 演示 — [docs/demo.mp4](docs/demo.mp4)（12 秒）：视频壁纸在聊天界面后方循环播放。
 
 ## 中文说明
