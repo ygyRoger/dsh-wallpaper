@@ -1,6 +1,7 @@
 {
-  "image": "assets/wallpaper.svg",
+  "image": "",
   "scrim": 0.58,
   "x": 50,
-  "y": 50
+  "y": 50,
+  "zoom": 110
 }
