@@ -1,6 +1,8 @@
 # dsh-wallpaper
 
-A wallpaper plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness): it paints a picture or plays a video behind the chat interface and adds a **壁纸** entry in the left sidebar menu, with picture/video upload, scrim, position and zoom controls.
+English | [简体中文](README.zh-CN.md)
+
+A wallpaper plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness): it paints a picture or plays a video behind the chat interface and adds a **壁纸 / Wallpaper** entry in the left sidebar menu, with picture/video upload, scrim, position and zoom controls.
 
 ![Wallpaper behind the DeepSeek Harness chat interface](docs/preview.jpg)
 
