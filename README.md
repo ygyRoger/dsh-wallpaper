@@ -2,7 +2,7 @@
 
 A wallpaper plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness): it paints a picture or plays a video behind the chat interface and adds a **壁纸** entry in the left sidebar menu, with picture/video upload, scrim, position and zoom controls.
 
-![Mist valley wallpaper](docs/preview.png)
+![Wallpaper behind the DeepSeek Harness chat interface](docs/preview.jpg)
 
 🎬 **Demo** — [docs/demo.mp4](docs/demo.mp4) (12 s): a video wallpaper playing behind the chat interface.
 
